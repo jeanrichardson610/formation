@@ -54,6 +54,7 @@ export function Wizard() {
   useEffect(() => {
     const draft = loadDraft();
     if (draft && (draft.step > 0 || Object.keys(draft.values).length > 0)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- draft is read from localStorage post-mount
       setDraftBanner(draft);
     }
   }, []);
