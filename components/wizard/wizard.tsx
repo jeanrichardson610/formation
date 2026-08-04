@@ -19,6 +19,7 @@ import {
   type FormationValues,
 } from "@/lib/schema";
 import { clearDraft, loadDraft, saveDraft, type WizardDraft } from "@/lib/wizard-storage";
+import { flushSync } from "react-dom";
 
 const STEP_META: StepMeta[] = [
   { label: "Account", hint: "Who's signing up" },
@@ -122,46 +123,70 @@ export function Wizard() {
   };
 
   const requestStartOver = () => {
-    const hasProgress = furthestReached > 0 || step > 0;
-    if (hasProgress) {
-      const confirmed = window.confirm(
-        "Start over? This will clear everything you've entered."
-      );
-      if (!confirmed) return;
-    }
-    startOver();
-  };
+  const values = methods.getValues();
 
-  const resumeDraft = () => {
-    if (!draftBanner) return;
-    resetForm({ ...defaultValues, ...draftBanner.values });
-    setStep(draftBanner.step);
-    setFurthestReached(draftBanner.furthestReached);
+  const hasProgress =
+    furthestReached > 0 ||
+    step > 0 ||
+    JSON.stringify(values) !== JSON.stringify(defaultValues);
+
+  if (hasProgress) {
+    const confirmed = window.confirm(
+      "Start over? This will clear everything you've entered."
+    );
+    if (!confirmed) return;
+  }
+
+  startOver();
+};
+
+ const resumeDraft = () => {
+  if (!draftBanner) return;
+
+  const draft = draftBanner;
+
+  resetForm(
+    {
+      ...defaultValues,
+      ...draft.values,
+      password: "",
+      confirmPassword: "",
+    },
+    {
+      keepDirty: false,
+      keepTouched: false,
+    }
+  );
+
+  flushSync(() => {
+    setDirection(1);
+    setStep(draft.step);
+    setFurthestReached(draft.furthestReached);
     setDraftBanner(null);
-  };
+  });
+};
 
   const discardDraft = () => {
     clearDraft();
     setDraftBanner(null);
   };
 
-  const CurrentStep = useMemo(() => {
-    switch (step) {
-      case 0:
-        return <StepAccount />;
-      case 1:
-        return <StepProfile />;
-      case 2:
-        return <StepPreferences />;
-      case 3:
-        return <StepPlan />;
-      case 4:
-        return <StepReview onJump={goToStep} />;
-      default:
-        return null;
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [step]);
+  const renderCurrentStep = () => {
+  switch (step) {
+    case 0:
+      return <StepAccount />;
+    case 1:
+      return <StepProfile />;
+    case 2:
+      return <StepPreferences />;
+    case 3:
+      return <StepPlan />;
+    case 4:
+      return <StepReview onJump={goToStep} />;
+    default:
+      return null;
+  }
+};
 
   if (submitted) {
     return <SuccessScreen name={methods.getValues("workspaceName")} onReset={startOver} />;
@@ -211,7 +236,7 @@ export function Wizard() {
 
         <div className="min-w-0">
           <div className="relative overflow-hidden rounded-[calc(var(--radius-field)*2)] border border-line-strong bg-paper-raised p-6 sm:p-8">
-            <AnimatePresence mode="wait" custom={direction} initial={false}>
+            <AnimatePresence custom={direction} initial={false}>
               <motion.div
                 key={step}
                 custom={direction}
@@ -240,7 +265,7 @@ export function Wizard() {
                 >
                   {STEP_META[step].label}
                 </h2>
-                {CurrentStep}
+                {renderCurrentStep()}
               </motion.div>
             </AnimatePresence>
           </div>

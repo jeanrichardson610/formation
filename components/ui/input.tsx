@@ -11,7 +11,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       <input
         ref={ref}
         className={cn(
-          "h-11 w-full rounded-[var(--radius-field)] border bg-paper-raised px-3.5 text-[15px] text-ink placeholder:text-ink-soft/60 transition-colors duration-150 outline-none",
+          "h-11 w-full rounded-(--radius-field) border bg-paper-raised px-3.5 text-[15px] text-ink placeholder:text-ink-soft/60 transition-colors duration-150 outline-none",
           invalid
             ? "border-danger focus:border-danger"
             : "border-line-strong focus:border-signal",

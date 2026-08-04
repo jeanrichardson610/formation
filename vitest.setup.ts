@@ -1,4 +1,5 @@
-import { vi } from "vitest";
+import { afterEach, vi } from "vitest";
+import { cleanup } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
 
 // jsdom doesn't implement matchMedia. framer-motion's internal
@@ -20,5 +21,9 @@ if (typeof window !== "undefined" && !window.matchMedia) {
   Object.defineProperty(window, "scrollTo", {
   writable: true,
   value: vi.fn(),
+});
+
+afterEach(() => {
+  cleanup();
 });
 }
