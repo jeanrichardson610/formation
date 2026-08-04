@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --paper: #f6f7f5;
+  --paper-raised: #ffffff;
+  --ink: #14171c;
+  --ink-soft: #4b5157;
+  --line: #dde1e4;
+  --line-strong: #c3c9ce;
+  --signal: #3a5bf0;
+  --signal-soft: #e8ecfe;
+  --amber: #f2a93b;
+  --danger: #e0473e;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --paper: #101317;
+  --paper-raised: #171b21;
+  --ink: #eef0f2;
+  --ink-soft: #9ba3ab;
+  --line: #262c33;
+  --line-strong: #343b44;
+  --signal: #5b7bff;
+  --signal-soft: #1b2340;
+  --amber: #f2a93b;
+  --danger: #ff6b61;
+}
+
+@theme inline {
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-signal: var(--signal);
+  --color-signal-soft: var(--signal-soft);
+  --color-amber: var(--amber);
+  --color-danger: var(--danger);
+
+  --radius-field: var(--radius);
+}
+
+* {
+  border-color: var(--color-line);
+}
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+/* schematic grid backdrop — faint blueprint graph paper */
+.grid-backdrop {
+  background-image:
+    linear-gradient(to right, var(--color-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::selection {
+  background: var(--color-signal-soft);
+  color: var(--color-signal);
+}
+
+/* visible keyboard focus, everywhere */
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 2px;
+  border-radius: 2px;
+}

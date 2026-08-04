@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Using `npm install` rather than `npm ci` — there's no committed
+      # package-lock.json yet (dependencies are pinned to "latest", see the
+      # README's "Notes on versions" section for why, and the caveat that
+      # comes with it). Once a lock file is committed, this should switch
+      # to `npm ci` for reproducible installs and this step gets an npm
+      # cache via actions/setup-node's `cache: npm` option.
+      - name: Install dependencies
+        run: npm install
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build
