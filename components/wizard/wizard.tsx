@@ -301,7 +301,7 @@ function SuccessScreen({
         className="mt-2 max-w-sm text-[14px] text-ink-soft"
       >
         Every step just fell into formation. This is a front-end demo, so
-        nothing was actually sent anywhere — but that's exactly what it
+        nothing was actually sent anywhere — but that&apos;s exactly what it
         would feel like.
       </motion.p>
       <motion.div

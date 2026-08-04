@@ -9,7 +9,10 @@ export function ThemeToggle({ className }: { className?: string }) {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- can't know the resolved theme before mount
+    setMounted(true);
+  }, []);
 
   if (!mounted) {
     return <div className={cn("h-10 w-10", className)} />;

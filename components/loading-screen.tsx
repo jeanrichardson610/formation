@@ -31,6 +31,7 @@ export function LoadingScreen({ children }: { children: React.ReactNode }) {
     } catch {
       seenToday = false;
     }
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is only readable client-side, post-mount
     setPhase(seenToday ? "done" : "playing");
   }, []);
 
