@@ -25,7 +25,7 @@
     <img src="https://img.shields.io/badge/-Framer_Motion-black?style=for-the-badge&logoColor=white&logo=framer&color=0055FF" alt="framer motion" />
     <img src="https://img.shields.io/badge/-GSAP-black?style=for-the-badge&logoColor=white&logo=greensock&color=88CE02" alt="gsap" />
     <img src="https://img.shields.io/badge/-Vitest-black?style=for-the-badge&logoColor=white&logo=vitest&color=6E9F18" alt="vitest" />
-    <img src="https://img.shields.io/github/actions/workflow/status/&lt;your-username&gt;/formation/ci.yml?style=for-the-badge&label=CI&logo=githubactions&logoColor=white" alt="ci status" />
+    <img src="https://img.shields.io/github/actions/workflow/status/jeanrichardson610/formation/ci.yml?style=for-the-badge&label=CI&logo=githubactions&logoColor=white" alt="ci status" />
   </div>
 </div>
 
