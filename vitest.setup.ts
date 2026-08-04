@@ -1,3 +1,4 @@
+import { vi } from "vitest";
 import "@testing-library/jest-dom/vitest";
 
 // jsdom doesn't implement matchMedia. framer-motion's internal
@@ -16,4 +17,8 @@ if (typeof window !== "undefined" && !window.matchMedia) {
     removeEventListener: () => {},
     dispatchEvent: () => false,
   })) as unknown as typeof window.matchMedia;
+  Object.defineProperty(window, "scrollTo", {
+  writable: true,
+  value: vi.fn(),
+});
 }
