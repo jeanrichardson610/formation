@@ -25,7 +25,7 @@
     <img src="https://img.shields.io/badge/-Framer_Motion-black?style=for-the-badge&logoColor=white&logo=framer&color=0055FF" alt="framer motion" />
     <img src="https://img.shields.io/badge/-GSAP-black?style=for-the-badge&logoColor=white&logo=greensock&color=88CE02" alt="gsap" />
     <img src="https://img.shields.io/badge/-Vitest-black?style=for-the-badge&logoColor=white&logo=vitest&color=6E9F18" alt="vitest" />
-    <img src="https://img.shields.io/github/actions/workflow/status/jeanrichardson610/formation/ci.yml?style=for-the-badge&label=CI&logo=githubactions&logoColor=white" alt="ci status" />
+    <img src="https://img.shields.io/github/actions/workflow/status/&lt;your-username&gt;/formation/ci.yml?style=for-the-badge&label=CI&logo=githubactions&logoColor=white" alt="ci status" />
   </div>
 </div>
 
@@ -212,6 +212,8 @@ Every component references the same tokens (`text-ink`, `bg-signal`, `border-lin
 
 **Why a class component for the error boundary in an otherwise all-function-component codebase?** `getDerivedStateFromError` / `componentDidCatch` have no Hook equivalent in React — it's the one place a class component is required, not a style choice.
 
+**Why is the lint script `eslint .` instead of `next lint`?** Because `next lint` has a confirmed CLI bug in current Next.js versions ([vercel/next.js#64402](https://github.com/vercel/next.js/issues/64402)) where it mis-parses the npm script's own name as a positional directory argument — it tries to lint a literal `./lint` folder that doesn't exist and fails with "Invalid project directory provided." Calling `eslint .` directly sidesteps Next's CLI wrapper entirely; since `eslint.config.mjs` already imports `eslint-config-next`'s flat presets directly, nothing else needed to change.
+
 **Why is `zod` pinned to `^3.x` while everything else tracks `latest`?** zod 4 changed some error-customization APIs, and these schemas use the v3-style `errorMap`. Bump deliberately.
 
 ## <a name="testing">🧪 Testing</a>
@@ -244,4 +246,4 @@ Disclosed on purpose rather than discovered by a reviewer:
 
 ---
 
-<p align="center"><sub>Dependencies are set to <code>latest</code> except <code>zod</code>, pinned to <code>^3.x</code> to match the v3-style schema API this project uses. <code>eslint.config.mjs</code> imports <code>eslint-config-next</code>'s flat presets directly rather than routing through <code>FlatCompat</code>.</sub></p>
+<p align="center"><sub>Dependencies are set to <code>latest</code> except <code>zod</code>, pinned to <code>^3.x</code> to match the v3-style schema API this project uses. Linting runs via <code>eslint .</code> rather than <code>next lint</code>, which has a known CLI arg-parsing bug in current Next.js versions (see Architecture Notes).</sub></p>
